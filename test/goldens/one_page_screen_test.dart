@@ -1,4 +1,5 @@
 import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+import 'package:adsequor_fr/l10n/site_localizations.dart';
 import 'package:adsequor_fr/screens/one_page_screen.dart';
 import 'package:alchemist/alchemist.dart';
 import 'package:flutter/material.dart';
@@ -36,8 +37,7 @@ void main() {
                   child: MaterialApp(
                     debugShowCheckedModeBanner: false,
                     locale: Locale('en'),
-                    localizationsDelegates:
-                        AppLocalizations.localizationsDelegates,
+                    localizationsDelegates: siteLocalizationsDelegates,
                     supportedLocales: AppLocalizations.supportedLocales,
                     home: OnePageScreen(),
                   ),

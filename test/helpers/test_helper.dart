@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+import 'package:adsequor_fr/l10n/site_localizations.dart';
 import 'package:adsequor_fr/utils/app_theme.dart';
 
 /// English texts, for tests outside a widget tree.
@@ -20,7 +21,7 @@ Widget buildTestableWidget(
     child: MaterialApp(
       theme: theme ?? AppTheme.lightTheme,
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: siteLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: child),
     ),
@@ -37,7 +38,7 @@ Widget buildTestableScreen(
     child: MaterialApp(
       theme: theme ?? AppTheme.lightTheme,
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: siteLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
     ),

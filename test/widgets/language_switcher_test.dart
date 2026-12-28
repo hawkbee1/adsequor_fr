@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+import 'package:adsequor_fr/l10n/site_localizations.dart';
 import 'package:adsequor_fr/providers/locale_provider.dart';
 import 'package:adsequor_fr/widgets/language_switcher.dart';
 
@@ -14,7 +15,7 @@ class _App extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       locale: ref.watch(localeProvider) ?? const Locale('en'),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: siteLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const Scaffold(body: Center(child: LanguageSwitcher())),
     );

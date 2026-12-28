@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+import 'package:adsequor_fr/l10n/site_localizations.dart';
 import 'package:adsequor_fr/screens/one_page_screen.dart';
 import 'package:adsequor_fr/utils/app_theme.dart';
 import 'package:adsequor_fr/providers/locale_provider.dart';
@@ -32,7 +33,7 @@ class MyApp extends ConsumerWidget {
       // Null follows the browser's language; English when it is neither
       // English nor French.
       locale: ref.watch(localeProvider),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: siteLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const OnePageScreen(),
     );
