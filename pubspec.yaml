@@ -31,10 +31,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  google_fonts: ^8.0.2
   url_launcher: ^6.2.7
   flutter_riverpod: ^3.2.1
   riverpod_annotation: ^4.0.2
@@ -74,6 +70,24 @@ flutter:
     - assets/dart_logo.png
     - assets/appwrite_logo.png
     - assets/built_with_flutter.png
+
+  # Shipped with the site instead of downloaded at run time; Latin subsets,
+  # see assets/fonts/README.md.
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-Italic.ttf
+          style: italic
+    # Flutter web downloads Roboto from Google as its fallback font when the
+    # app ships none; this small copy avoids that download.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
