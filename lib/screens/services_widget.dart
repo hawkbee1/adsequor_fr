@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/models/service.dart';
 
 /// Section that presents the services offered by Adsequor.
@@ -8,6 +9,8 @@ class ServicesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final services = adsequorServices(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -20,7 +23,7 @@ class ServicesWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Our Services',
+                l10n.servicesTitle,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
@@ -28,8 +31,7 @@ class ServicesWidget extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'End-to-end development services — from mobile apps to '
-                'backend infrastructure and team coaching.',
+                l10n.servicesSubtitle,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary.withAlpha(230),
                 ),
@@ -46,7 +48,7 @@ class ServicesWidget extends StatelessWidget {
               if (constraints.maxWidth > 900) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: adsequorServices
+                  children: services
                       .map(
                         (service) => Expanded(
                           child: Padding(
@@ -61,7 +63,7 @@ class ServicesWidget extends StatelessWidget {
                 );
               }
               return Column(
-                children: adsequorServices
+                children: services
                     .map(
                       (service) => Padding(
                         padding: const EdgeInsets.only(bottom: 16),

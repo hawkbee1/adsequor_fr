@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/models/company.dart';
 import 'package:adsequor_fr/screens/tech_stack_section.dart';
 import 'package:adsequor_fr/screens/platforms_section.dart';
@@ -17,6 +18,8 @@ class OnePageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final profile = adsequorProfile(l10n);
     return Scaffold(
       appBar: const AppNavBar(currentPage: 'home'),
       body: SelectionArea(
@@ -28,9 +31,9 @@ class OnePageScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: HeroBanner(
-                  title: adsequorProfile.name,
-                  subtitle: adsequorProfile.tagline,
-                  description: adsequorProfile.description,
+                  title: profile.name,
+                  subtitle: profile.tagline,
+                  description: profile.description,
                 ),
               ),
 
@@ -41,13 +44,11 @@ class OnePageScreen extends StatelessWidget {
               const PlatformsSection(),
 
               // First CTA
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 32.0),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32.0),
                 child: CalendlyCta(
-                  title: 'Interested in our stack?',
-                  description:
-                      'Schedule a free 15-minute consultation to see how '
-                      'Flutter + Appwrite can accelerate your next project.',
+                  title: l10n.ctaStackTitle,
+                  description: l10n.ctaStackDescription,
                 ),
               ),
 
@@ -58,13 +59,11 @@ class OnePageScreen extends StatelessWidget {
               const MetricsSection(),
 
               // Second CTA
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 32.0),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32.0),
                 child: CalendlyCta(
-                  title: 'Ready to discuss your project?',
-                  description:
-                      'Let\'s have a tea together and explore how we can '
-                      'bring your ideas to life.',
+                  title: l10n.ctaProjectTitle,
+                  description: l10n.ctaProjectDescription,
                   icon: Icons.emoji_food_beverage,
                 ),
               ),

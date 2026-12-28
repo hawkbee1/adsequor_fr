@@ -1,3 +1,5 @@
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+
 /// Represents the company profile information.
 class CompanyProfile {
   /// The company name.
@@ -18,7 +20,7 @@ class CompanyProfile {
   /// Core values of the company.
   final List<String> values;
 
-  /// Contact links (e.g. linkedin, github).
+  /// Contact links (e.g. linkedin, github), as full `https://` addresses.
   final Map<String, String> contact;
 
   /// Creates a [CompanyProfile].
@@ -102,154 +104,136 @@ class PerformanceMetric {
   });
 }
 
-/// The Adsequor company profile.
-const CompanyProfile adsequorProfile = CompanyProfile(
-  name: 'Adsequor',
-  tagline: 'Scalable Applications with Open-Source Technologies',
+/// The company name, the same in every language.
+const String adsequorName = 'Adsequor';
+
+/// Where the contact links lead.
+///
+/// LinkedIn uses its canonical `www.` address: phones hand it straight to the
+/// LinkedIn app instead of following a redirect first.
+const Map<String, String> adsequorContact = {
+  'linkedin': 'https://www.linkedin.com/in/hawkbee',
+  'github': 'https://github.com/hawkbee1',
+};
+
+/// The Adsequor company profile, in the language of [l10n].
+CompanyProfile adsequorProfile(AppLocalizations l10n) => CompanyProfile(
+  name: adsequorName,
+  tagline: l10n.companyTagline,
   foundedYear: '2002',
-  description:
-      'Adsequor builds modern applications which can be deployed on-premise or in the cloud.\n'
-      'It works on every major platform: mobile, web and desktop.\n'
-      'You own the code, the data and the infrastructure — no vendor lock-in, no hidden fees.',
-  location: 'Normandy, France',
+  description: l10n.companyDescription,
+  location: l10n.companyLocation,
   values: [
-    'Open Source',
-    'Scalability',
-    'Multi-Platform',
-    'Performance',
-    'Ownership',
+    l10n.companyValueOpenSource,
+    l10n.companyValueScalability,
+    l10n.companyValueMultiPlatform,
+    l10n.companyValuePerformance,
+    l10n.companyValueOwnership,
   ],
-  contact: {
-    'linkedin': 'linkedin.com/in/hawkbee',
-    'github': 'github.com/hawkbee1',
-  },
+  contact: adsequorContact,
 );
 
-/// The three pillars of the Adsequor tech stack.
-const List<TechComponent> adsequorTechStack = [
+/// The three pillars of the Adsequor tech stack, in the language of [l10n].
+List<TechComponent> adsequorTechStack(AppLocalizations l10n) => [
   TechComponent(
     name: 'Flutter',
-    description:
-        'Google\'s open-source UI toolkit for building beautiful, natively '
-        'compiled applications for mobile, web and desktop from a single '
-        'codebase. Flutter compiles to ARM/Intel machine code and JavaScript '
-        'for fast performance on every device.',
+    description: l10n.flutterDescription,
     logoAsset: 'assets/flutter_logo.png',
     url: 'https://flutter.dev/',
     features: [
-      'Single codebase for iOS, Android, Web, macOS, Windows & Linux',
-      'Hot reload for sub-second development feedback',
-      'Rich widget library with Material & Cupertino design',
-      'Natively compiled — no bridge, no interpreter',
-      'Backed by Google, used by BMW, eBay, Alibaba & more',
+      l10n.flutterFeature1,
+      l10n.flutterFeature2,
+      l10n.flutterFeature3,
+      l10n.flutterFeature4,
+      l10n.flutterFeature5,
     ],
   ),
   TechComponent(
     name: 'Dart',
-    description:
-        'A client-optimised language created by Google for building fast apps '
-        'on any platform. Dart powers Flutter and offers sound null safety, '
-        'async/await, strong typing and ahead-of-time compilation.',
+    description: l10n.dartDescription,
     logoAsset: 'assets/dart_logo.png',
     url: 'https://dart.dev/',
     features: [
-      'Sound null safety eliminates null-reference errors',
-      'AOT compilation for fast startup & consistent performance',
-      'JIT compilation with hot reload for rapid development',
-      'Modern async/await and isolate-based concurrency',
-      'Growing ecosystem with 45 000+ packages on pub.dev',
+      l10n.dartFeature1,
+      l10n.dartFeature2,
+      l10n.dartFeature3,
+      l10n.dartFeature4,
+      l10n.dartFeature5,
     ],
   ),
   TechComponent(
     name: 'Appwrite',
-    description:
-        'An open-source, self-hosted Backend-as-a-Service (BaaS) that provides '
-        'all the backend building blocks: authentication, databases, storage, '
-        'serverless functions, messaging and real-time subscriptions — all from '
-        'a single platform you can install anywhere.',
+    description: l10n.appwriteDescription,
     logoAsset: 'assets/appwrite_logo.png',
     url: 'https://appwrite.io/',
     features: [
-      'Auth, databases, storage, functions, messaging & real-time',
-      'Self-hosted or Appwrite Cloud — you choose',
-      'SOC-2, GDPR, HIPAA & CCPA compliant',
-      'Built-in DDoS protection & encryption at rest and in transit',
-      'Trusted by Apple, Oracle, TikTok, Intel & Decathlon',
+      l10n.appwriteFeature1,
+      l10n.appwriteFeature2,
+      l10n.appwriteFeature3,
+      l10n.appwriteFeature4,
+      l10n.appwriteFeature5,
     ],
   ),
 ];
 
-/// Supported deployment platforms.
-const List<Platform> adsequorPlatforms = [
+/// Supported deployment platforms, in the language of [l10n].
+List<Platform> adsequorPlatforms(AppLocalizations l10n) => [
   Platform(
-    name: 'Android & iOS',
-    description:
-        'Native ARM-compiled apps distributed via Google Play and the App Store.',
+    name: l10n.platformMobileName,
+    description: l10n.platformMobileDescription,
     iconName: 'phone_android',
   ),
   Platform(
-    name: 'Web Application',
-    description:
-        'Progressive Web Apps served from any web server, working offline.',
+    name: l10n.platformWebName,
+    description: l10n.platformWebDescription,
     iconName: 'web',
   ),
   Platform(
     name: 'macOS',
-    description: 'Native desktop app for Apple Silicon and Intel Macs.',
+    description: l10n.platformMacosDescription,
     iconName: 'desktop_mac',
   ),
   Platform(
     name: 'Windows',
-    description: 'Native Win32 application for Windows 10 and later.',
+    description: l10n.platformWindowsDescription,
     iconName: 'desktop_windows',
   ),
   Platform(
     name: 'Linux',
-    description: 'Native GTK application for popular Linux distributions.',
+    description: l10n.platformLinuxDescription,
     iconName: 'computer',
   ),
   Platform(
-    name: 'Web Server (Appwrite)',
-    description:
-        'Self-hosted backend running on any Linux server or Docker host.',
+    name: l10n.platformServerName,
+    description: l10n.platformServerDescription,
     iconName: 'dns',
   ),
 ];
 
-/// Performance metrics with source references.
-const List<PerformanceMetric> adsequorMetrics = [
+/// Performance metrics with source references, in the language of [l10n].
+List<PerformanceMetric> adsequorMetrics(AppLocalizations l10n) => [
   PerformanceMetric(
-    headline: '60% faster development',
-    description:
-        'DevKind reduced development time by 60% and lowered server costs by 40% '
-        'after switching to Appwrite as their backend platform.',
+    headline: l10n.metricDevKindHeadline,
+    description: l10n.metricDevKindDescription,
     sourceUrl: 'https://appwrite.io/blog/post/customer-story-storealert',
-    sourceLabel: 'Appwrite — DevKind Case Study',
+    sourceLabel: l10n.metricDevKindSource,
   ),
   PerformanceMetric(
-    headline: 'Up to 50% less code',
-    description:
-        'Flutter\'s single-codebase approach means up to 50% less code compared '
-        'to maintaining separate native iOS and Android projects, according to '
-        'Surf, a leading Flutter development agency.',
+    headline: l10n.metricSurfHeadline,
+    description: l10n.metricSurfDescription,
     sourceUrl: 'https://surf.dev/flutter-vs-native/',
-    sourceLabel: 'Surf — Flutter vs Native',
+    sourceLabel: l10n.metricSurfSource,
   ),
   PerformanceMetric(
-    headline: '700% infrastructure savings',
-    description:
-        'K-Collect reduced infrastructure costs by 700% by migrating to '
-        'Appwrite\'s self-hosted backend, demonstrating the scalability of the '
-        'open-source stack.',
+    headline: l10n.metricKCollectHeadline,
+    description: l10n.metricKCollectDescription,
     sourceUrl: 'https://appwrite.io/',
-    sourceLabel: 'Appwrite — Homepage Metrics',
+    sourceLabel: l10n.metricAppwriteHomepageSource,
   ),
   PerformanceMetric(
-    headline: '1 billion+ monthly DB operations',
-    description:
-        'The Appwrite platform handles over 1 billion monthly database '
-        'operations across its network, proving enterprise-grade scalability.',
+    headline: l10n.metricOperationsHeadline,
+    description: l10n.metricOperationsDescription,
     sourceUrl: 'https://appwrite.io/',
-    sourceLabel: 'Appwrite — Homepage Metrics',
+    sourceLabel: l10n.metricAppwriteHomepageSource,
   ),
 ];

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:adsequor_fr/models/company.dart';
 
+import '../helpers/test_helper.dart';
+
 void main() {
   group('CompanyProfile', () {
     test('can be instantiated with required fields', () {
@@ -69,55 +71,67 @@ void main() {
   });
 
   group('adsequorProfile', () {
-    test('has correct name', () {
-      expect(adsequorProfile.name, 'Adsequor');
+    test('has correct name in both languages', () {
+      expect(adsequorProfile(l10nEn).name, 'Adsequor');
+      expect(adsequorProfile(l10nFr).name, 'Adsequor');
     });
 
     test('has founded year', () {
-      expect(adsequorProfile.foundedYear, '2002');
+      expect(adsequorProfile(l10nEn).foundedYear, '2002');
     });
 
-    test('has contact info', () {
-      expect(adsequorProfile.contact.containsKey('linkedin'), true);
-      expect(adsequorProfile.contact.containsKey('github'), true);
+    test('has contact info as https addresses', () {
+      final contact = adsequorProfile(l10nEn).contact;
+      expect(contact['linkedin'], 'https://www.linkedin.com/in/hawkbee');
+      expect(contact['github'], 'https://github.com/hawkbee1');
     });
 
     test('has values', () {
-      expect(adsequorProfile.values, isNotEmpty);
+      expect(adsequorProfile(l10nEn).values, hasLength(5));
+      expect(adsequorProfile(l10nFr).values, hasLength(5));
+    });
+
+    test('is written in the requested language', () {
+      expect(adsequorProfile(l10nEn).location, 'Normandy, France');
+      expect(adsequorProfile(l10nFr).location, 'Normandie, France');
+      expect(
+        adsequorProfile(l10nEn).tagline,
+        'Scalable Applications with Open-Source Technologies',
+      );
+      expect(adsequorProfile(l10nFr).tagline, isNot(l10nEn.companyTagline));
     });
   });
 
   group('adsequorTechStack', () {
     test('has 3 components', () {
-      expect(adsequorTechStack.length, 3);
+      expect(adsequorTechStack(l10nEn).length, 3);
     });
 
-    test('contains Flutter', () {
-      expect(adsequorTechStack.any((t) => t.name == 'Flutter'), true);
-    });
-
-    test('contains Dart', () {
-      expect(adsequorTechStack.any((t) => t.name == 'Dart'), true);
-    });
-
-    test('contains Appwrite', () {
-      expect(adsequorTechStack.any((t) => t.name == 'Appwrite'), true);
+    test('contains Flutter, Dart and Appwrite under their own names', () {
+      for (final l10n in [l10nEn, l10nFr]) {
+        expect(adsequorTechStack(l10n).map((t) => t.name), [
+          'Flutter',
+          'Dart',
+          'Appwrite',
+        ]);
+      }
     });
 
     test('each component has features', () {
-      for (final tech in adsequorTechStack) {
-        expect(tech.features, isNotEmpty);
+      for (final tech in adsequorTechStack(l10nFr)) {
+        expect(tech.features, hasLength(5));
+        expect(tech.url, startsWith('https://'));
       }
     });
   });
 
   group('adsequorPlatforms', () {
     test('has 6 platforms', () {
-      expect(adsequorPlatforms.length, 6);
+      expect(adsequorPlatforms(l10nEn).length, 6);
     });
 
     test('each platform has a name and description', () {
-      for (final platform in adsequorPlatforms) {
+      for (final platform in adsequorPlatforms(l10nFr)) {
         expect(platform.name, isNotEmpty);
         expect(platform.description, isNotEmpty);
         expect(platform.iconName, isNotEmpty);
@@ -127,11 +141,11 @@ void main() {
 
   group('adsequorMetrics', () {
     test('has 4 metrics', () {
-      expect(adsequorMetrics.length, 4);
+      expect(adsequorMetrics(l10nEn).length, 4);
     });
 
     test('each metric has a source', () {
-      for (final metric in adsequorMetrics) {
+      for (final metric in adsequorMetrics(l10nFr)) {
         expect(metric.headline, isNotEmpty);
         expect(metric.sourceUrl, startsWith('https://'));
         expect(metric.sourceLabel, isNotEmpty);

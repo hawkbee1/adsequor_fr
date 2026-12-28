@@ -1,21 +1,25 @@
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/widgets/schedule_now.dart';
 import 'package:flutter/material.dart';
 
 class CalendlyCta extends StatelessWidget {
-  final String title;
-  final String description;
+  /// Title; defaults to "Schedule an Appointment" in the language shown.
+  final String? title;
+
+  /// Description; defaults to a generic invitation in the language shown.
+  final String? description;
   final IconData icon;
 
   const CalendlyCta({
     super.key,
-    this.title = 'Schedule an Appointment',
-    this.description =
-        'Take the first step towards transforming your business with a personalized consultation.',
+    this.title,
+    this.description,
     this.icon = Icons.calendar_month,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final bgColor = Theme.of(
       context,
     ).colorScheme.secondary.withValues(alpha: 0.1);
@@ -44,7 +48,7 @@ class CalendlyCta extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
-                  title,
+                  title ?? l10n.ctaDefaultTitle,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: txtColor,
@@ -54,7 +58,10 @@ class CalendlyCta extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(description, style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            description ?? l10n.ctaDefaultDescription,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           const SizedBox(height: 24),
           Align(alignment: Alignment.centerRight, child: ScheduleNow()),
         ],

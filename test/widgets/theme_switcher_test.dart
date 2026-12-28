@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:adsequor_fr/widgets/theme_switcher.dart';
-import 'package:adsequor_fr/utils/app_theme.dart';
+
+import '../helpers/test_helper.dart';
 
 void main() {
   group('ThemeSwitcher', () {
@@ -12,26 +12,13 @@ void main() {
     });
 
     testWidgets('displays brightness_auto icon initially', (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(body: ThemeSwitcher()),
-          ),
-        ),
-      );
+      await tester.pumpWidget(buildTestableWidget(const ThemeSwitcher()));
       expect(find.byIcon(Icons.brightness_auto), findsOneWidget);
+      expect(find.byTooltip('System Theme'), findsOneWidget);
     });
 
     testWidgets('cycles icon on tap', (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(body: ThemeSwitcher()),
-          ),
-        ),
-      );
+      await tester.pumpWidget(buildTestableWidget(const ThemeSwitcher()));
       // System -> Light
       await tester.tap(find.byType(IconButton));
       await tester.pumpAndSettle();
@@ -46,6 +33,19 @@ void main() {
       await tester.tap(find.byType(IconButton));
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.brightness_auto), findsOneWidget);
+    });
+
+    testWidgets('has French tooltips on the French site', (tester) async {
+      await tester.pumpWidget(
+        buildTestableWidget(const ThemeSwitcher(), locale: const Locale('fr')),
+      );
+      expect(find.byTooltip('Thème du système'), findsOneWidget);
+      await tester.tap(find.byType(IconButton));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Thème clair'), findsOneWidget);
+      await tester.tap(find.byType(IconButton));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Thème sombre'), findsOneWidget);
     });
   });
 }

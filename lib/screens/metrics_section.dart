@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/link.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/models/company.dart';
 
 /// Section that presents key performance / time-to-market metrics
@@ -10,6 +11,8 @@ class MetricsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final metrics = adsequorMetrics(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -22,7 +25,7 @@ class MetricsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Why This Stack?',
+                l10n.metricsTitle,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
@@ -30,8 +33,7 @@ class MetricsSection extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Real-world metrics that prove the time-to-market and '
-                'scalability advantages of Flutter + Appwrite.',
+                l10n.metricsSubtitle,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary.withAlpha(230),
                 ),
@@ -45,19 +47,28 @@ class MetricsSection extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final crossAxisCount = constraints.maxWidth > 800 ? 2 : 1;
+              if (constraints.maxWidth <= 800) {
+                // One column: each card takes the height of its text, which
+                // a fixed aspect ratio would cut on a phone.
+                return Column(
+                  spacing: 16,
+                  children: [
+                    for (final metric in metrics) _MetricCard(metric: metric),
+                  ],
+                );
+              }
               return GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  childAspectRatio: constraints.maxWidth > 800 ? 1.8 : 2.2,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 1.8,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
                 ),
-                itemCount: adsequorMetrics.length,
+                itemCount: metrics.length,
                 itemBuilder: (context, index) {
-                  return _MetricCard(metric: adsequorMetrics[index]);
+                  return _MetricCard(metric: metrics[index], fillHeight: true);
                 },
               );
             },
@@ -69,12 +80,20 @@ class MetricsSection extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.metric});
+  const _MetricCard({required this.metric, this.fillHeight = false});
 
   final PerformanceMetric metric;
 
+  /// Whether the card has a fixed height (in the grid) that the description
+  /// stretches to fill.
+  final bool fillHeight;
+
   @override
   Widget build(BuildContext context) {
+    final description = Text(
+      metric.description,
+      style: Theme.of(context).textTheme.bodyMedium,
+    );
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -89,27 +108,21 @@ class _MetricCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Expanded(
-              child: Text(
-                metric.description,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
+            if (fillHeight) Expanded(child: description) else description,
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                onPressed: () async {
-                  final uri = Uri.parse(metric.sourceUrl);
-                  if (await canLaunchUrl(uri)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-                icon: const Icon(Icons.open_in_new, size: 14),
-                label: Text(
-                  metric.sourceLabel,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    decoration: TextDecoration.underline,
+              child: Link(
+                uri: Uri.parse(metric.sourceUrl),
+                target: LinkTarget.blank,
+                builder: (context, followLink) => TextButton.icon(
+                  onPressed: followLink,
+                  icon: const Icon(Icons.open_in_new, size: 14),
+                  label: Text(
+                    metric.sourceLabel,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
               ),
