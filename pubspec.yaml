@@ -63,15 +63,14 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
+  # Only the pictures the code shows: the other files of assets/ stay out of
+  # the web build.
   assets:
-    - assets/
     - assets/logo_adsequor.png
     - assets/pyrenees.jpeg
     - assets/linkedin_logo.png
     - assets/github_logo.png
     - assets/flutter_logo.png
-    - assets/flutter_icon.png
     - assets/dart_logo.png
     - assets/appwrite_logo.png
     - assets/built_with_flutter.png
