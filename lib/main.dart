@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+import 'package:adsequor_fr/l10n/site_localizations.dart';
 import 'package:adsequor_fr/screens/one_page_screen.dart';
 import 'package:adsequor_fr/utils/app_theme.dart';
+import 'package:adsequor_fr/providers/locale_provider.dart';
 import 'package:adsequor_fr/providers/theme_provider.dart';
 
 void main() {
@@ -21,11 +24,17 @@ class MyApp extends ConsumerWidget {
     final themeMode = ref.watch(themeProvider);
 
     return MaterialApp(
-      title: 'Adsequor',
+      // The browser tab title, in the language shown.
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
+      // Null follows the browser's language; English when it is neither
+      // English nor French.
+      locale: ref.watch(localeProvider),
+      localizationsDelegates: siteLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: const OnePageScreen(),
     );
   }

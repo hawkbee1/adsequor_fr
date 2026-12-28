@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   // Private constructor to prevent instantiation
@@ -7,6 +6,9 @@ class AppTheme {
 
   // Seed color
   static const Color seedColor = Colors.lightGreen;
+
+  /// Font family shipped in assets/fonts (see pubspec.yaml).
+  static const String fontFamily = 'Poppins';
 
   // Create color schemes to reuse
   static final ColorScheme _lightColorScheme = ColorScheme.fromSeed(
@@ -25,7 +27,8 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     colorScheme: _lightColorScheme,
-    textTheme: GoogleFonts.poppinsTextTheme(),
+    fontFamily: fontFamily,
+    textTheme: ThemeData.light().textTheme,
     appBarTheme: AppBarTheme(
       elevation: 0,
       centerTitle: false,
@@ -102,7 +105,8 @@ class AppTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     colorScheme: _darkColorScheme,
-    textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
+    fontFamily: fontFamily,
+    textTheme: ThemeData.dark().textTheme,
     // Add more dark theme customizations as needed
   );
 

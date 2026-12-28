@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/providers/theme_provider.dart';
 
 class ThemeSwitcher extends ConsumerWidget {
@@ -8,11 +9,12 @@ class ThemeSwitcher extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentThemeMode = ref.watch(themeProvider);
+    final l10n = AppLocalizations.of(context);
 
     final (iconData, tooltip) = switch (currentThemeMode) {
-      ThemeMode.system => (Icons.brightness_auto, 'System Theme'),
-      ThemeMode.light => (Icons.light_mode, 'Light Theme'),
-      ThemeMode.dark => (Icons.dark_mode, 'Dark Theme'),
+      ThemeMode.system => (Icons.brightness_auto, l10n.themeSystem),
+      ThemeMode.light => (Icons.light_mode, l10n.themeLight),
+      ThemeMode.dark => (Icons.dark_mode, l10n.themeDark),
     };
 
     return IconButton(

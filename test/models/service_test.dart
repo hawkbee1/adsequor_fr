@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:adsequor_fr/models/service.dart';
 
+import '../helpers/test_helper.dart';
+
 void main() {
   group('Service', () {
     test('can be instantiated with required fields', () {
@@ -21,28 +23,34 @@ void main() {
 
   group('adsequorServices', () {
     test('has 3 services', () {
-      expect(adsequorServices.length, 3);
+      expect(adsequorServices(l10nEn).length, 3);
     });
 
     test('each service has an id and features', () {
-      for (final service in adsequorServices) {
+      for (final service in adsequorServices(l10nFr)) {
         expect(service.id, isNotEmpty);
         expect(service.title, isNotEmpty);
         expect(service.description, isNotEmpty);
-        expect(service.features, isNotEmpty);
+        expect(service.features, hasLength(6));
       }
     });
 
-    test('contains Application Development', () {
-      expect(adsequorServices.any((s) => s.id == 'app_development'), true);
+    test('keeps the same ids in every language', () {
+      for (final l10n in [l10nEn, l10nFr]) {
+        expect(adsequorServices(l10n).map((s) => s.id), [
+          'app_development',
+          'backend_platform',
+          'consulting',
+        ]);
+      }
     });
 
-    test('contains Backend Platform', () {
-      expect(adsequorServices.any((s) => s.id == 'backend_platform'), true);
-    });
-
-    test('contains Technical Consulting', () {
-      expect(adsequorServices.any((s) => s.id == 'consulting'), true);
+    test('is written in the requested language', () {
+      expect(adsequorServices(l10nEn).first.title, 'Application Development');
+      expect(
+        adsequorServices(l10nFr).first.title,
+        'Développement d’applications',
+      );
     });
   });
 }

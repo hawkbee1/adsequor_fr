@@ -1,11 +1,13 @@
 {
-    "name": "adsequor_fr",
-    "short_name": "adsequor_fr",
+    "name": "Adsequor — Applications évolutives avec Flutter et Appwrite",
+    "short_name": "Adsequor",
+    "lang": "fr",
+    "dir": "ltr",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#f8fbec",
+    "theme_color": "#f8fbec",
+    "description": "Adsequor conçoit des applications Flutter et Appwrite pour mobile, web et ordinateur, déployées sur vos serveurs ou dans le cloud. Le code et les données vous appartiennent.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

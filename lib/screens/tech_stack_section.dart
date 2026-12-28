@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/link.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/models/company.dart';
 
 /// Section that presents the three pillars of the tech stack
@@ -10,6 +11,8 @@ class TechStackSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final techStack = adsequorTechStack(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -22,7 +25,7 @@ class TechStackSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Our Technology Stack',
+                l10n.techStackTitle,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
@@ -30,8 +33,7 @@ class TechStackSection extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Open-source technologies that scale — from prototype to '
-                'production, from a single server to a global network.',
+                l10n.techStackSubtitle,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary.withAlpha(230),
                 ),
@@ -49,7 +51,7 @@ class TechStackSection extends StatelessWidget {
                 if (constraints.maxWidth > 700) {
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: adsequorTechStack
+                    children: techStack
                         .map(
                           (tech) => _TechLogo(
                             logoAsset: tech.logoAsset,
@@ -64,7 +66,7 @@ class TechStackSection extends StatelessWidget {
                   alignment: WrapAlignment.center,
                   spacing: 24,
                   runSpacing: 24,
-                  children: adsequorTechStack
+                  children: techStack
                       .map(
                         (tech) => _TechLogo(
                           logoAsset: tech.logoAsset,
@@ -87,7 +89,7 @@ class TechStackSection extends StatelessWidget {
               if (constraints.maxWidth > 900) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: adsequorTechStack
+                  children: techStack
                       .map(
                         (tech) => Expanded(
                           child: Padding(
@@ -102,7 +104,7 @@ class TechStackSection extends StatelessWidget {
                 );
               }
               return Column(
-                children: adsequorTechStack
+                children: techStack
                     .map(
                       (tech) => Padding(
                         padding: const EdgeInsets.only(bottom: 16),
@@ -135,25 +137,24 @@ class _TechLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Visit $name website',
-      child: InkWell(
-        onTap: () async {
-          final uri = Uri.parse(url);
-          if (await canLaunchUrl(uri)) {
-            await launchUrl(uri, mode: LaunchMode.externalApplication);
-          }
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Image.asset(
-            logoAsset,
-            height: 60,
-            errorBuilder: (context, error, stackTrace) => Text(
-              name,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+      message: AppLocalizations.of(context).techVisitWebsite(name),
+      child: Link(
+        uri: Uri.parse(url),
+        target: LinkTarget.blank,
+        builder: (context, followLink) => InkWell(
+          onTap: followLink,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Image.asset(
+              logoAsset,
+              height: 60,
+              errorBuilder: (context, error, stackTrace) => Text(
+                name,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
             ),
           ),
         ),
@@ -213,15 +214,16 @@ class _TechCard extends StatelessWidget {
             const SizedBox(height: 12),
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                onPressed: () async {
-                  final uri = Uri.parse(tech.url);
-                  if (await canLaunchUrl(uri)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-                icon: const Icon(Icons.open_in_new, size: 16),
-                label: Text('Learn more about ${tech.name}'),
+              child: Link(
+                uri: Uri.parse(tech.url),
+                target: LinkTarget.blank,
+                builder: (context, followLink) => TextButton.icon(
+                  onPressed: followLink,
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(
+                    AppLocalizations.of(context).techLearnMore(tech.name),
+                  ),
+                ),
               ),
             ),
           ],

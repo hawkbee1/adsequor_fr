@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
 import 'package:adsequor_fr/models/company.dart';
 
 /// About section — presents the company story.
@@ -52,7 +53,7 @@ class AboutWidget extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                adsequorProfile.description,
+                adsequorProfile(AppLocalizations.of(context)).description,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ],

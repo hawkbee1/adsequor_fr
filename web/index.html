@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,21 +18,150 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <!-- The same viewport as the one Flutter sets, so that the loading text
+       below is laid out for the phone before Flutter starts. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <!-- What search engines show. The page is in French by default; the
+       script in <body> switches the loading text to English for English
+       browsers, and Flutter then sets the language of the whole page.
+       Keep the title in line with appTitle in lib/l10n/arb/app_fr.arb. -->
+  <title>Adsequor — Applications évolutives avec Flutter et Appwrite</title>
+  <meta name="description" content="Adsequor conçoit des applications Flutter et Appwrite pour mobile, web et ordinateur, déployées sur vos serveurs ou dans le cloud. Le code et les données vous appartiennent.">
+
+  <!-- What a shared link shows (Open Graph: LinkedIn, Facebook, WhatsApp,
+       Slack…; Twitter/X reads them too). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adsequor">
+  <meta property="og:url" content="https://adsequor.fr/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Adsequor — Applications évolutives avec Flutter et Appwrite">
+  <meta property="og:description" content="Adsequor conçoit des applications Flutter et Appwrite pour mobile, web et ordinateur, déployées sur vos serveurs ou dans le cloud. Le code et les données vous appartiennent.">
+  <meta property="og:image" content="https://adsequor.fr/assets/assets/logo_adsequor.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="488">
+  <meta property="og:image:height" content="387">
+  <meta property="og:image:alt" content="Logo Adsequor">
+  <meta name="twitter:card" content="summary">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="adsequor_fr">
+  <meta name="apple-mobile-web-app-title" content="Adsequor">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>adsequor_fr</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Flutter downloads its renderer (CanvasKit) from this address: opening
+       the connection now saves a few round trips on a phone. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+
+  <!-- Colours of the site (lib/utils/app_theme.dart), so that the page does
+       not flash white, then green, while Flutter loads. -->
+  <meta name="theme-color" content="#f8fbec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11150c" media="(prefers-color-scheme: dark)">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #f8fbec;
+      color: #424939;
+    }
+    #splash {
+      box-sizing: border-box;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    #splash h1 {
+      margin: 0 0 16px;
+      font-size: 40px;
+      color: #3e6a00;
+    }
+    #splash p {
+      margin: 0;
+      max-width: 36em;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    #splash .loading {
+      width: 120px;
+      height: 4px;
+      margin-top: 32px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: rgba(62, 106, 0, 0.15);
+    }
+    #splash .loading::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: #3e6a00;
+      animation: loading 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes loading {
+      from { transform: translateX(0); }
+      to { transform: translateX(150%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .loading::after { animation: none; width: 100%; }
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #11150c; color: #c2c9b4; }
+      #splash h1 { color: #a5df63; }
+      #splash .loading { background: rgba(165, 223, 99, 0.15); }
+      #splash .loading::after { background: #a5df63; }
+    }
+  </style>
 </head>
 <body>
+  <!-- Shown at once, while Flutter loads; removed at Flutter's first frame. -->
+  <div id="splash">
+    <h1>Adsequor</h1>
+    <p id="splash-text"
+       data-en="Flutter and Appwrite applications for mobile, web and desktop, deployed on your own servers or in the cloud.">Des applications Flutter et Appwrite pour mobile, web et ordinateur, déployées sur vos serveurs ou dans le cloud.</p>
+    <div class="loading" role="progressbar" aria-label="Chargement"
+         data-en-label="Loading"></div>
+  </div>
+  <script>
+    // Same choice of language as the app: the one picked with the language
+    // switch on an earlier visit (saved by shared_preferences as
+    // "flutter.locale"), else the first French or English language of the
+    // browser, else English.
+    (function () {
+      var language = null;
+      try {
+        var saved = JSON.parse(localStorage.getItem('flutter.locale'));
+        if (saved === 'fr' || saved === 'en') language = saved;
+      } catch (e) {}
+      var preferred = navigator.languages || [navigator.language || ''];
+      for (var i = 0; !language && i < preferred.length; i++) {
+        var code = String(preferred[i]).slice(0, 2).toLowerCase();
+        if (code === 'fr' || code === 'en') language = code;
+      }
+      if (language !== 'fr') {
+        document.documentElement.lang = 'en';
+        var text = document.getElementById('splash-text');
+        text.textContent = text.getAttribute('data-en');
+        var loading = document.querySelector('#splash .loading');
+        loading.setAttribute('aria-label', loading.getAttribute('data-en-label'));
+      }
+      window.addEventListener('flutter-first-frame', function () {
+        var splash = document.getElementById('splash');
+        if (splash) splash.remove();
+      });
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

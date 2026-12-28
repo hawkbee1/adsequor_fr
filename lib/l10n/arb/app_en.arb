@@ -1,0 +1,143 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Adsequor — Scalable applications with Flutter and Appwrite",
+  "@appTitle": {
+    "description": "Browser tab title. The French one is also the <title> of web/index.html, which search engines show: keep them in line."
+  },
+
+  "companyTagline": "Scalable Applications with Open-Source Technologies",
+  "companyDescription": "Adsequor builds modern applications which can be deployed on-premise or in the cloud.\nIt works on every major platform: mobile, web and desktop.\nYou own the code, the data and the infrastructure — no vendor lock-in, no hidden fees.",
+  "companyLocation": "Normandy, France",
+  "companyFounded": "Founded in {year}",
+  "@companyFounded": {
+    "placeholders": {
+      "year": {"type": "String", "example": "2002"}
+    }
+  },
+  "companyValueOpenSource": "Open Source",
+  "companyValueScalability": "Scalability",
+  "companyValueMultiPlatform": "Multi-Platform",
+  "companyValuePerformance": "Performance",
+  "companyValueOwnership": "Ownership",
+
+  "scheduleNow": "Schedule Now",
+  "@scheduleNow": {
+    "description": "Button that opens the booking page; keep it short, it sits in the top bar of a phone."
+  },
+  "themeSystem": "System Theme",
+  "themeLight": "Light Theme",
+  "themeDark": "Dark Theme",
+  "languageSwitchTooltip": "Voir le site en français",
+  "@languageSwitchTooltip": {
+    "description": "Tooltip of the language switch. Written in the language the switch leads to, so that its readers understand it."
+  },
+
+  "techStackTitle": "Our Technology Stack",
+  "techStackSubtitle": "Open-source technologies that scale — from prototype to production, from a single server to a global network.",
+  "techVisitWebsite": "Visit {name} website",
+  "@techVisitWebsite": {
+    "placeholders": {
+      "name": {"type": "String", "example": "Flutter"}
+    }
+  },
+  "techLearnMore": "Learn more about {name}",
+  "@techLearnMore": {
+    "placeholders": {
+      "name": {"type": "String", "example": "Flutter"}
+    }
+  },
+  "flutterDescription": "Google's open-source UI toolkit for building beautiful, natively compiled applications for mobile, web and desktop from a single codebase. Flutter compiles to ARM/Intel machine code and JavaScript for fast performance on every device.",
+  "flutterFeature1": "Single codebase for iOS, Android, Web, macOS, Windows & Linux",
+  "flutterFeature2": "Hot reload for sub-second development feedback",
+  "flutterFeature3": "Rich widget library with Material & Cupertino design",
+  "flutterFeature4": "Natively compiled — no bridge, no interpreter",
+  "flutterFeature5": "Backed by Google, used by BMW, eBay, Alibaba & more",
+  "dartDescription": "A client-optimised language created by Google for building fast apps on any platform. Dart powers Flutter and offers sound null safety, async/await, strong typing and ahead-of-time compilation.",
+  "dartFeature1": "Sound null safety eliminates null-reference errors",
+  "dartFeature2": "AOT compilation for fast startup & consistent performance",
+  "dartFeature3": "JIT compilation with hot reload for rapid development",
+  "dartFeature4": "Modern async/await and isolate-based concurrency",
+  "dartFeature5": "Growing ecosystem with 45 000+ packages on pub.dev",
+  "appwriteDescription": "An open-source, self-hosted Backend-as-a-Service (BaaS) that provides all the backend building blocks: authentication, databases, storage, serverless functions, messaging and real-time subscriptions — all from a single platform you can install anywhere.",
+  "appwriteFeature1": "Auth, databases, storage, functions, messaging & real-time",
+  "appwriteFeature2": "Self-hosted or Appwrite Cloud — you choose",
+  "appwriteFeature3": "SOC-2, GDPR, HIPAA & CCPA compliant",
+  "appwriteFeature4": "Built-in DDoS protection & encryption at rest and in transit",
+  "appwriteFeature5": "Trusted by Apple, Oracle, TikTok, Intel & Decathlon",
+
+  "platformsTitle": "Run Everywhere",
+  "platformsDescription": "One codebase, every major platform. Your application runs on mobile phones, web browsers, and desktops — with a self-hosted backend you fully control.",
+  "platformMobileName": "Android & iOS",
+  "platformMobileDescription": "Native ARM-compiled apps distributed via Google Play and the App Store.",
+  "platformWebName": "Web Application",
+  "platformWebDescription": "Progressive Web Apps served from any web server, working offline.",
+  "platformMacosDescription": "Native desktop app for Apple Silicon and Intel Macs.",
+  "platformWindowsDescription": "Native Win32 application for Windows 10 and later.",
+  "platformLinuxDescription": "Native GTK application for popular Linux distributions.",
+  "platformServerName": "Web Server (Appwrite)",
+  "platformServerDescription": "Self-hosted backend running on any Linux server or Docker host.",
+
+  "ctaStackTitle": "Interested in our stack?",
+  "ctaStackDescription": "Schedule a free 15-minute consultation to see how Flutter + Appwrite can accelerate your next project.",
+  "ctaProjectTitle": "Ready to discuss your project?",
+  "ctaProjectDescription": "Let's have a tea together and explore how we can bring your ideas to life.",
+  "ctaDefaultTitle": "Schedule an Appointment",
+  "ctaDefaultDescription": "Take the first step towards transforming your business with a personalized consultation.",
+
+  "servicesTitle": "Our Services",
+  "servicesSubtitle": "End-to-end development services — from mobile apps to backend infrastructure and team coaching.",
+  "serviceAppTitle": "Application Development",
+  "serviceAppDescription": "We design and build cross-platform applications with Flutter — a single codebase that compiles to native code for Android, iOS, Web, macOS, Windows and Linux.",
+  "serviceAppFeature1": "Mobile apps (Android & iOS)",
+  "serviceAppFeature2": "Progressive Web Applications",
+  "serviceAppFeature3": "Desktop apps (macOS, Windows, Linux)",
+  "serviceAppFeature4": "Custom widget & design-system development",
+  "serviceAppFeature5": "Performance optimisation & profiling",
+  "serviceAppFeature6": "CI/CD pipeline setup with GitHub Actions & Fastlane",
+  "serviceBackendTitle": "Backend Platform with Appwrite",
+  "serviceBackendDescription": "We set up and operate Appwrite as your backend — authentication, databases, file storage, serverless functions, messaging and real-time events — self-hosted or in the cloud.",
+  "serviceBackendFeature1": "Authentication (email, OAuth, magic link, SMS)",
+  "serviceBackendFeature2": "Relational & document databases",
+  "serviceBackendFeature3": "File storage with encryption and image transforms",
+  "serviceBackendFeature4": "Serverless functions in 13+ languages",
+  "serviceBackendFeature5": "Real-time event subscriptions",
+  "serviceBackendFeature6": "Self-hosted deployment or Appwrite Cloud",
+  "serviceConsultingTitle": "Technical Consulting",
+  "serviceConsultingDescription": "We help teams adopt Flutter & Appwrite, set up architecture, review code and coach developers so the technology transfer is complete.",
+  "serviceConsultingFeature1": "Architecture review & design",
+  "serviceConsultingFeature2": "Flutter & Dart training workshops",
+  "serviceConsultingFeature3": "Code review & quality audits",
+  "serviceConsultingFeature4": "Migration strategy from native or legacy stacks",
+  "serviceConsultingFeature5": "Agile coaching (Scrum)",
+  "serviceConsultingFeature6": "Open-source contribution guidance",
+
+  "metricsTitle": "Why This Stack?",
+  "metricsSubtitle": "Real-world metrics that prove the time-to-market and scalability advantages of Flutter + Appwrite.",
+  "metricDevKindHeadline": "60% faster development",
+  "metricDevKindDescription": "DevKind reduced development time by 60% and lowered server costs by 40% after switching to Appwrite as their backend platform.",
+  "metricDevKindSource": "Appwrite — DevKind Case Study",
+  "metricSurfHeadline": "Up to 50% less code",
+  "metricSurfDescription": "Flutter's single-codebase approach means up to 50% less code compared to maintaining separate native iOS and Android projects, according to Surf, a leading Flutter development agency.",
+  "metricSurfSource": "Surf — Flutter vs Native",
+  "metricKCollectHeadline": "700% infrastructure savings",
+  "metricKCollectDescription": "K-Collect reduced infrastructure costs by 700% by migrating to Appwrite's self-hosted backend, demonstrating the scalability of the open-source stack.",
+  "metricOperationsHeadline": "1 billion+ monthly DB operations",
+  "metricOperationsDescription": "The Appwrite platform handles over 1 billion monthly database operations across its network, proving enterprise-grade scalability.",
+  "metricAppwriteHomepageSource": "Appwrite — Homepage Metrics",
+
+  "contactTitle": "Contact Us",
+  "contactSubtitle": "We'd love to hear from you. Get in touch with our team.",
+  "contactGetInTouch": "Get In Touch",
+  "contactIntro": "Feel free to reach out to us using any of the contact methods below.",
+  "contactLocation": "Location",
+
+  "footerCopyright": "© {year} {name}. All rights reserved.",
+  "@footerCopyright": {
+    "placeholders": {
+      "year": {"type": "String", "example": "2026"},
+      "name": {"type": "String", "example": "Adsequor"}
+    }
+  },
+  "footerBuiltWithFlutter": "Built with Flutter"
+}

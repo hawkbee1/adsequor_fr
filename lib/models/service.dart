@@ -1,3 +1,5 @@
+import 'package:adsequor_fr/l10n/gen/app_localizations.dart';
+
 /// Represents a service offered by Adsequor.
 class Service {
   /// Unique identifier.
@@ -25,56 +27,48 @@ class Service {
   });
 }
 
-/// Services offered by Adsequor.
-const List<Service> adsequorServices = [
+/// Services offered by Adsequor, in the language of [l10n].
+List<Service> adsequorServices(AppLocalizations l10n) => [
   Service(
     id: 'app_development',
-    title: 'Application Development',
-    description:
-        'We design and build cross-platform applications with Flutter — a single '
-        'codebase that compiles to native code for Android, iOS, Web, macOS, '
-        'Windows and Linux.',
+    title: l10n.serviceAppTitle,
+    description: l10n.serviceAppDescription,
     imageUrl: 'assets/flutter_logo.png',
     features: [
-      'Mobile apps (Android & iOS)',
-      'Progressive Web Applications',
-      'Desktop apps (macOS, Windows, Linux)',
-      'Custom widget & design-system development',
-      'Performance optimisation & profiling',
-      'CI/CD pipeline setup with GitHub Actions & Fastlane',
+      l10n.serviceAppFeature1,
+      l10n.serviceAppFeature2,
+      l10n.serviceAppFeature3,
+      l10n.serviceAppFeature4,
+      l10n.serviceAppFeature5,
+      l10n.serviceAppFeature6,
     ],
   ),
   Service(
     id: 'backend_platform',
-    title: 'Backend Platform with Appwrite',
-    description:
-        'We set up and operate Appwrite as your backend — authentication, databases, '
-        'file storage, serverless functions, messaging and real-time events — '
-        'self-hosted or in the cloud.',
+    title: l10n.serviceBackendTitle,
+    description: l10n.serviceBackendDescription,
     imageUrl: 'assets/appwrite_logo.png',
     features: [
-      'Authentication (email, OAuth, magic link, SMS)',
-      'Relational & document databases',
-      'File storage with encryption and image transforms',
-      'Serverless functions in 13+ languages',
-      'Real-time event subscriptions',
-      'Self-hosted deployment or Appwrite Cloud',
+      l10n.serviceBackendFeature1,
+      l10n.serviceBackendFeature2,
+      l10n.serviceBackendFeature3,
+      l10n.serviceBackendFeature4,
+      l10n.serviceBackendFeature5,
+      l10n.serviceBackendFeature6,
     ],
   ),
   Service(
     id: 'consulting',
-    title: 'Technical Consulting',
-    description:
-        'We help teams adopt Flutter & Appwrite, set up architecture, review '
-        'code and coach developers so the technology transfer is complete.',
+    title: l10n.serviceConsultingTitle,
+    description: l10n.serviceConsultingDescription,
     imageUrl: 'assets/dart_logo.png',
     features: [
-      'Architecture review & design',
-      'Flutter & Dart training workshops',
-      'Code review & quality audits',
-      'Migration strategy from native or legacy stacks',
-      'Agile coaching (Scrum)',
-      'Open-source contribution guidance',
+      l10n.serviceConsultingFeature1,
+      l10n.serviceConsultingFeature2,
+      l10n.serviceConsultingFeature3,
+      l10n.serviceConsultingFeature4,
+      l10n.serviceConsultingFeature5,
+      l10n.serviceConsultingFeature6,
     ],
   ),
 ];
